@@ -113,5 +113,12 @@ Stop words are used to eliminate words with little meaning, but they are also es
 ## 2.   Based on high frequency words what information you can extract from the graph?
 We can understand a topic better by understanding the words that are appearing most frequently and what emotions are associated with it. 
 ## 3.   Can you provide different visualization for frequency distribution? If yes, please perform. If no, why?
+
 Word Cloud without removing stop words
+
+![with_stopword](https://user-images.githubusercontent.com/77759534/131947485-c367da81-8d51-4746-8bdd-bbca48476dcb.JPG)
+
+Word Cloud after removing stop words and less frequent words
+
+![stopword_removed](https://user-images.githubusercontent.com/77759534/131947473-abc07925-c774-497c-a248-0cb41adbeff6.JPG)
 
