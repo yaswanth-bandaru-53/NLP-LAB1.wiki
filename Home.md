@@ -3,7 +3,7 @@
 # Code
 
 `
-# Importing Libraries
+### Importing Libraries
 
 from bs4 import BeautifulSoup
 
@@ -17,31 +17,33 @@ from wordcloud import WordCloud
 
 import matplotlib.pyplot as plt
 
-# connecting to website and fetching the response
+## 1. With Stop Words
+
+### connecting to website and fetching the response
 
 response = urllib.request.urlopen('https://en.wikipedia.org/wiki/SpaceX')
 
 html = response.read()
 
-# using beautifulsoup to clean the text
+### using beautifulsoup to clean the text
 
 soup = BeautifulSoup(html,"html5lib")
 
 text = soup.get_text(strip=True)
 
-# converting text to tokens
+### converting text to tokens
 
 tokens = [t for t in text.split()]
 
-# counting word frequency
+### counting word frequency
 
 freq = nltk.FreqDist(tokens)
 
-#plotting words distribution
+### plotting words distribution
 
 freq.plot(10, cumulative = False)
 
-#plotting word cloud
+### plotting word cloud
 
 wordcloud = WordCloud(width = 800, height = 800,
                 background_color ='white',
@@ -54,7 +56,9 @@ plt.axis("off")
 plt.tight_layout(pad = 0)
 plt.show()
 
-# cleaning tokens and removing stop words
+## 2. Without Stop Words and less frequency words
+
+### cleaning tokens and removing stop words
 
 clean_tokens = tokens[:]
 
@@ -66,7 +70,7 @@ for token in tokens:
 
 freq = nltk.FreqDist(clean_tokens)
 
-# getting words which occured less than 5 times
+### getting words which occured less than 5 times
 
 freq_lt_5 = []
 freq_gt_5 = []
@@ -77,20 +81,20 @@ for key,val in freq.items():
     else:
         freq_lt_5.append(key) 
 
-# removing words which occured less than 5 times
+### removing words which occured less than 5 times
 
 for less_freq_words in freq_lt_5:
     clean_tokens.remove(less_freq_words)
 
-# counting the frequency
+### counting the frequency
 
 freq_final = nltk.FreqDist(clean_tokens)
 
-# plotting words distribution
+### plotting words distribution
 
 freq_final.plot(10, cumulative = False)
 
-# plotting wordcloud
+### plotting wordcloud
 wordcloud = WordCloud(width = 800, height = 800,
                 background_color ='white',
                 stopwords = stopwords,
