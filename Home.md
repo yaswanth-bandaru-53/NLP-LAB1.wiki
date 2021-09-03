@@ -122,3 +122,7 @@ Word Cloud after removing stop words and less frequent words
 
 ![stopword_removed](https://user-images.githubusercontent.com/77759534/131947473-abc07925-c774-497c-a248-0cb41adbeff6.JPG)
 
+### Team Members Github link
+
+Tanuja: https://github.com/tanuja-polineni/NLP
+Vandana: https://github.com/LakshmiVandanaNunna/ICE-1_WordFrequencyDistribution.git
